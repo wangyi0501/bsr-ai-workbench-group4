@@ -1,0 +1,386 @@
+{
+ "at": "2026-11-02 10:39:42",
+ "total": 54,
+ "ok": 54,
+ "fail": 0,
+ "items": [
+  {
+   "group": "1 基础",
+   "name": "ping 通",
+   "ok": true,
+   "actual": "200",
+   "expect": "200"
+  },
+  {
+   "group": "1 基础",
+   "name": "counts 返回各表条数",
+   "ok": true,
+   "actual": "{'projects': 3, 'tasks': 26, 'logs': 10, 'resources': 9, 'materials': 10, 'material_history': 0, 'members': 12, 'knowledge': 11, 'import_batches': 0, 'report_packs': 0, 'reports': 0, 'app_meta': 8}",
+   "expect": "dict"
+  },
+  {
+   "group": "2 表",
+   "name": "projects 接口条数==库条数",
+   "ok": true,
+   "actual": "api=3 db=3",
+   "expect": "相等"
+  },
+  {
+   "group": "2 表",
+   "name": "tasks 接口条数==库条数",
+   "ok": true,
+   "actual": "api=26 db=26",
+   "expect": "相等"
+  },
+  {
+   "group": "2 表",
+   "name": "materials 接口条数==库条数",
+   "ok": true,
+   "actual": "api=10 db=10",
+   "expect": "相等"
+  },
+  {
+   "group": "2 表",
+   "name": "knowledge 接口条数==库条数",
+   "ok": true,
+   "actual": "api=11 db=11",
+   "expect": "相等"
+  },
+  {
+   "group": "2 表",
+   "name": "logs 接口条数==库条数",
+   "ok": true,
+   "actual": "api=10 db=10",
+   "expect": "相等"
+  },
+  {
+   "group": "2 表",
+   "name": "resources 接口条数==库条数",
+   "ok": true,
+   "actual": "api=9 db=9",
+   "expect": "相等"
+  },
+  {
+   "group": "2 表",
+   "name": "members 接口条数==库条数",
+   "ok": true,
+   "actual": "api=12 db=12",
+   "expect": "相等"
+  },
+  {
+   "group": "2 表",
+   "name": "report_packs 接口条数==库条数",
+   "ok": true,
+   "actual": "api=0 db=0",
+   "expect": "相等"
+  },
+  {
+   "group": "2 表",
+   "name": "reports 接口条数==库条数",
+   "ok": true,
+   "actual": "api=0 db=0",
+   "expect": "相等"
+  },
+  {
+   "group": "2 表",
+   "name": "import_batches 接口条数==库条数",
+   "ok": true,
+   "actual": "api=0 db=0",
+   "expect": "相等"
+  },
+  {
+   "group": "2 表",
+   "name": "app_meta 接口条数==库条数",
+   "ok": true,
+   "actual": "api=8 db=8",
+   "expect": "相等"
+  },
+  {
+   "group": "2 表",
+   "name": "audit_log 审计接口可用",
+   "ok": true,
+   "actual": "200 返回6 库6",
+   "expect": "200+list"
+  },
+  {
+   "group": "3 鉴权",
+   "name": "未登录 whoami 不报 500",
+   "ok": true,
+   "actual": "200",
+   "expect": "200/401/403"
+  },
+  {
+   "group": "3 鉴权",
+   "name": "未登录写操作被拒",
+   "ok": true,
+   "actual": "401",
+   "expect": "401/403"
+  },
+  {
+   "group": "3 鉴权",
+   "name": "六人 SN 可登录",
+   "ok": true,
+   "actual": "200 token=有",
+   "expect": "200"
+  },
+  {
+   "group": "3 鉴权",
+   "name": "错误口令被拒",
+   "ok": true,
+   "actual": "401",
+   "expect": "401/403"
+  },
+  {
+   "group": "3 鉴权",
+   "name": "审计记录了登录动作",
+   "ok": true,
+   "actual": "7",
+   "expect": "含登录"
+  },
+  {
+   "group": "4 U02",
+   "name": "任务表非空",
+   "ok": true,
+   "actual": "26",
+   "expect": ">0"
+  },
+  {
+   "group": "4 U02",
+   "name": "改任务成功",
+   "ok": true,
+   "actual": "200",
+   "expect": "200"
+  },
+  {
+   "group": "4 U02",
+   "name": "① 任务表已改",
+   "ok": true,
+   "actual": "已完成",
+   "expect": "已完成"
+  },
+  {
+   "group": "4 U02",
+   "name": "② 审计有这次改动",
+   "ok": true,
+   "actual": "[('登录', '平台'), ('登录', '平台')]",
+   "expect": "含 A08"
+  },
+  {
+   "group": "4 U02",
+   "name": "③ 变更留痕表 material_history 可读",
+   "ok": true,
+   "actual": "0",
+   "expect": "≥0"
+  },
+  {
+   "group": "5 物资",
+   "name": "物资表非空",
+   "ok": true,
+   "actual": "10",
+   "expect": ">0"
+  },
+  {
+   "group": "5 物资",
+   "name": "改物资数量成功",
+   "ok": true,
+   "actual": "200",
+   "expect": "200"
+  },
+  {
+   "group": "5 物资",
+   "name": "数量已落库",
+   "ok": true,
+   "actual": "1.0",
+   "expect": "1"
+  },
+  {
+   "group": "5 物资",
+   "name": "改数量写入了 material_history",
+   "ok": true,
+   "actual": "1",
+   "expect": ">0"
+  },
+  {
+   "group": "6 知识",
+   "name": "知识表非空",
+   "ok": true,
+   "actual": "11",
+   "expect": ">0"
+  },
+  {
+   "group": "6 知识",
+   "name": "KB-T02 搜「先登记」默认命中 1 条",
+   "ok": true,
+   "actual": "1",
+   "expect": "1"
+  },
+  {
+   "group": "6 知识",
+   "name": "KB-T02 命中 KB02@v2",
+   "ok": true,
+   "actual": "KB02@v2",
+   "expect": "KB02@v2"
+  },
+  {
+   "group": "6 知识",
+   "name": "KB-T02 命中位置=正文",
+   "ok": true,
+   "actual": "正文",
+   "expect": "正文"
+  },
+  {
+   "group": "6 知识",
+   "name": "KB-T02 返回片段且含关键词",
+   "ok": true,
+   "actual": "…理。 性质：比赛原创模拟管理规则，非真实机构操作规程。  本赛模拟规则：先登记",
+   "expect": "含「先登记」"
+  },
+  {
+   "group": "6 知识",
+   "name": "不吐整篇正文",
+   "ok": true,
+   "actual": "['knowledge_id', 'version', 'title', 'category', 'version_status', 'update_date']",
+   "expect": "无 body 字段"
+  },
+  {
+   "group": "6 知识",
+   "name": "KB-T06 含历史命中 2 行",
+   "ok": true,
+   "actual": "2",
+   "expect": "2"
+  },
+  {
+   "group": "6 知识",
+   "name": "KB-T06 是 v1+v2 两版",
+   "ok": true,
+   "actual": "['v1', 'v2']",
+   "expect": "['v1','v2']"
+  },
+  {
+   "group": "6 知识",
+   "name": "KB-T06 v1 标注为同ID其他版本",
+   "ok": true,
+   "actual": "[('v2', '正文'), ('v1', '同ID其他版本')]",
+   "expect": "v1→同ID其他版本"
+  },
+  {
+   "group": "6 知识",
+   "name": "检索无结果时返空不编造",
+   "ok": true,
+   "actual": "0",
+   "expect": "0"
+  },
+  {
+   "group": "6 知识",
+   "name": "空关键词返空",
+   "ok": true,
+   "actual": "0",
+   "expect": "0"
+  },
+  {
+   "group": "7 日报",
+   "name": "日志表非空",
+   "ok": true,
+   "actual": "10",
+   "expect": ">0"
+  },
+  {
+   "group": "7 日报",
+   "name": "总览返回统计",
+   "ok": true,
+   "actual": "dict",
+   "expect": "dict"
+  },
+  {
+   "group": "8 备份",
+   "name": "生成备份成功",
+   "ok": true,
+   "actual": "200 BAK-20261102-1039-4",
+   "expect": "200+id"
+  },
+  {
+   "group": "8 备份",
+   "name": "隔离恢复演练成功且种子 6 项基准全过",
+   "ok": true,
+   "actual": "200 基准 6/6",
+   "expect": "200 且 6/6"
+  },
+  {
+   "group": "8 备份",
+   "name": "无确认串的清理被拒",
+   "ok": true,
+   "actual": "400",
+   "expect": "400"
+  },
+  {
+   "group": "8 备份",
+   "name": "清理前演示数据仍在",
+   "ok": true,
+   "actual": "8",
+   "expect": ">0"
+  },
+  {
+   "group": "9 前端",
+   "name": "index.html 可加载",
+   "ok": true,
+   "actual": "200 2044B",
+   "expect": "200且>100B"
+  },
+  {
+   "group": "9 前端",
+   "name": "js/core.js 可加载",
+   "ok": true,
+   "actual": "200 4263B",
+   "expect": "200且>100B"
+  },
+  {
+   "group": "9 前端",
+   "name": "js/router.js 可加载",
+   "ok": true,
+   "actual": "200 3769B",
+   "expect": "200且>100B"
+  },
+  {
+   "group": "9 前端",
+   "name": "style.css 可加载",
+   "ok": true,
+   "actual": "200 7972B",
+   "expect": "200且>100B"
+  },
+  {
+   "group": "9 前端",
+   "name": "九视图文件齐",
+   "ok": true,
+   "actual": "9 个: ['dashboard.js', 'importer.js', 'kb.js', 'logs.js', 'materials.js', 'projects.js', 'report.js', 'settings.js', 'tasks.js']",
+   "expect": "≥9"
+  },
+  {
+   "group": "10 结构",
+   "name": "业务表齐备（13 张）",
+   "ok": true,
+   "actual": "齐",
+   "expect": "无缺失"
+  },
+  {
+   "group": "11 DEF-P02",
+   "name": "任务整行回写不被字段白名单误拒",
+   "ok": true,
+   "actual": "200",
+   "expect": "200"
+  },
+  {
+   "group": "11 DEF-P02",
+   "name": "回写后确实落库",
+   "ok": true,
+   "actual": "进行中",
+   "expect": "进行中"
+  },
+  {
+   "group": "11 DEF-P02",
+   "name": "未知字段仍被白名单拦住（修复没把校验架空）",
+   "ok": true,
+   "actual": "400",
+   "expect": "400"
+  }
+ ]
+}

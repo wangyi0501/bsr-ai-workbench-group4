@@ -1,0 +1,36 @@
+{
+  "backup_id": "BAK-20261101-1636",
+  "group": "黑桃",
+  "version": "v0.9",
+  "schema_version": "1.0",
+  "created_at": "2026-11-01T16:36:46+08:00",
+  "operator": "傅钰",
+  "note": "U06 首次备份",
+  "db_file": "workbench.db",
+  "db_bytes": 147456,
+  "row_counts": {
+    "projects": 2,
+    "tasks": 8,
+    "logs": 6,
+    "resources": 4,
+    "materials": 10,
+    "material_history": 0,
+    "members": 12,
+    "knowledge": 11,
+    "import_batches": 0,
+    "report_packs": 0,
+    "reports": 0,
+    "app_meta": 8
+  },
+  "doc_dir": "资料",
+  "doc_files": [
+    "KB01_v1_培训筹备检查.md",
+    "KB02_v1_物资借还登记.md",
+    "KB02_v2_物资借还登记.md",
+    "KB03_v1_队员信息整理.md",
+    "KB04_v1_周报事实核对.md",
+    "KB05_v1_活动资料归档.md",
+    "KB06_v1_AI任务交接规则.md"
+  ],
+  "doc_count": 7
+}

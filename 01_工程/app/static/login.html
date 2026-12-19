@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>登录 · 黑桃组救援机构 AI 工作台</title>
+<style>
+  :root{--ink:#14161a;--sub:#5b6472;--line:#e3e7ee;--brand:#1f5fbf;--bad:#c0392b;--ok:#15803d;--bg:#f5f7fb}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);
+       display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;width:100%;max-width:400px;
+        box-shadow:0 10px 40px rgba(20,22,26,.08);overflow:hidden}
+  .hd{padding:26px 28px 18px;border-bottom:1px solid var(--line)}
+  .hd .mark{font-size:26px;color:var(--brand);line-height:1}
+  .hd h1{margin:10px 0 4px;font-size:18px;letter-spacing:.2px}
+  .hd p{margin:0;color:var(--sub);font-size:12.5px}
+  .bd{padding:22px 28px 26px}
+  label{display:block;font-size:12.5px;color:var(--sub);margin:0 0 6px}
+  input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;
+        font-family:inherit;background:#fbfcfe;transition:.15s}
+  input:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(31,95,191,.1)}
+  .f{margin-bottom:14px}
+  button{width:100%;padding:12px;border:0;border-radius:8px;background:var(--brand);color:#fff;
+         font-size:14px;font-family:inherit;cursor:pointer;letter-spacing:.5px}
+  button:hover{background:#1a52a8}
+  button:disabled{background:#9fb0c9;cursor:not-allowed}
+  .msg{margin-top:14px;font-size:12.5px;padding:9px 11px;border-radius:7px;display:none}
+  .msg.err{display:block;background:#fdf0ef;color:var(--bad);border:1px solid #f6d5d1}
+  .msg.ok{display:block;background:#f0f9f3;color:var(--ok);border:1px solid #cfe9d9}
+  .tip{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);font-size:12px;color:var(--sub);line-height:1.75}
+  .tip b{color:var(--ink);font-weight:600}
+  .who{margin-top:14px;font-size:12.5px;color:var(--sub)}
+  .who span{color:var(--brand);font-weight:600}
+  a{color:var(--brand);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="hd">
+    <div class="mark">♠</div>
+    <h1>黑桃组 · 救援机构 AI 工作台</h1>
+    <p>用你的登录标识（SN）进入 —— 你做的每件事都会记在你名下</p>
+  </div>
+  <div class="bd">
+    <form id="f" autocomplete="off">
+      <div class="f">
+        <label for="sn">登录标识 SN</label>
+        <input id="sn" name="sn" placeholder="HT-A-01" autocapitalize="characters" spellcheck="false" required>
+      </div>
+      <div class="f">
+        <label for="pin">口令</label>
+        <input id="pin" name="pin" type="password" placeholder="首次登录口令，登录后请立即修改" required>
+      </div>
+      <button id="go" type="submit">登 录</button>
+      <div class="msg" id="msg"></div>
+    </form>
+
+    <div class="who" id="who" style="display:none"></div>
+
+    <div class="tip">
+      <b>六人 SN：</b>HT-A-01 傅钰｜HT-B-02 李海峰｜HT-C-03 王爱红<br>
+      HT-D-04 王丹｜HT-E-05 王文娇｜HT-F-06 周易<br>
+      <b>忘了口令？</b>找傅钰（HT-A-01）重置，不要互相借账号 —— 借了轨迹就乱了。
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const KEY = 'wb_token';          // 只存令牌，不存"我是谁"（以前存的是可以随便改的 wb_member）
+
+function say(t, kind) {
+  const m = $('msg');
+  m.className = 'msg ' + (kind || 'err');
+  m.textContent = t;
+}
+
+// 已登录就直接进工作台
+(async () => {
+  const t = localStorage.getItem(KEY);
+  if (!t) return;
+  try {
+    const r = await fetch('/api/whoami', { headers: { Authorization: 'Bearer ' + t } });
+    const d = await r.json();
+    if (d.authed) {
+      $('who').style.display = 'block';
+      $('who').innerHTML = `已登录：<span>${d.data.name}（${d.data.sn}）</span>　
+        <a href="/">进入工作台</a>　<a href="#" id="out">退出</a>`;
+      $('out').onclick = logout;
+      say(`会话有效，${d.data.role}`, 'ok');
+    } else {
+      localStorage.removeItem(KEY);
+    }
+  } catch (e) { /* 服务没开就停在登录页 */ }
+})();
+
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const sn = $('sn').value.trim(), pin = $('pin').value;
+  if (!sn || !pin) return say('登录标识和口令都要填');
+  $('go').disabled = true;
+  $('go').textContent = '登录中…';
+  try {
+    const r = await fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ login_sn: sn, pin })
+    });
+    const d = await r.json();
+    if (!r.ok || !d.ok) {
+      say(d.error || '登录失败');
+      $('go').disabled = false;
+      $('go').textContent = '登 录';
+      return;
+    }
+    localStorage.setItem(KEY, d.data.token);
+    say(`欢迎，${d.data.name}（${d.data.sn}）`, 'ok');
+    // 首次登录强制改口令：pin_set_at 与 last_login 同秒内视为没改过
+    setTimeout(() => { location.href = '/'; }, 600);
+  } catch (err) {
+    say('连不上服务，确认工作台已启动（python app/server.py）');
+    $('go').disabled = false;
+    $('go').textContent = '登 录';
+  }
+});
+
+async function logout() {
+  const t = localStorage.getItem(KEY);
+  if (t) await fetch('/api/logout', { method: 'POST', headers: { Authorization: 'Bearer ' + t } });
+  localStorage.removeItem(KEY);
+  location.reload();
+}
+
+// 所有后续写操作这样带令牌（给接入的人看）：
+//   fetch(url, {method:'POST', headers:{'Content-Type':'application/json',
+//     Authorization:'Bearer ' + localStorage.getItem('wb_token')}, body: ...})
+</script>
+</body>
+</html>

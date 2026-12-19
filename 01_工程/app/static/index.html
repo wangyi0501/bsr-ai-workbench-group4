@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>黑桃组 · 救援机构 AI 工作台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">♠</div>
+      <div class="brand-text">
+        <strong>救援机构 AI 工作台</strong>
+        <span>黑桃组 · v0.9</span>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <a class="nav-item" href="#/dashboard"><i>01</i>工作总览</a>
+      <a class="nav-item" href="#/tasks"><i>02</i>任务中心</a>
+      <a class="nav-item" href="#/projects"><i>03</i>项目管理</a>
+      <a class="nav-item" href="#/kb"><i>04</i>知识库</a>
+      <a class="nav-item" href="#/materials"><i>05</i>物资台账</a>
+      <a class="nav-item" href="#/logs"><i>06</i>工作日志</a>
+      <a class="nav-item" href="#/report"><i>07</i>AI 周报</a>
+      <a class="nav-item" href="#/importer"><i>08</i>数据导入</a>
+      <a class="nav-item" href="#/settings"><i>09</i>设置与备份</a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="stat-line"><span>数据库</span><b id="db-state">检查中</b></div>
+      <div class="stat-line"><span>契约版本</span><b id="schema-ver">—</b></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="page-title">工作总览</h1>
+        <p id="page-desc">队务与培训协调 · 同一数据源，三处同步</p>
+      </div>
+      <div class="topbar-right">
+        <span class="sys-date" id="sys-date">—</span>
+      </div>
+    </header>
+
+    <section class="content" id="view">
+      <div class="loading">加载中…</div>
+    </section>
+  </main>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- 模块化入口：每个功能区一个文件，六个人各改各的，不再共改一个 app.js -->
+<script type="module" src="js/router.js"></script>
+</body>
+</html>

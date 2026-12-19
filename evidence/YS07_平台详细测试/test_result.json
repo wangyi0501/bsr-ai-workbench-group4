@@ -1,0 +1,359 @@
+{
+ "at": "2026-11-01T19:26:31",
+ "base": "http://172.16.10.39:8765",
+ "total": 50,
+ "ok": 49,
+ "fail": 1,
+ "items": [
+  {
+   "group": "0 登录",
+   "name": "M1 正确口令可登录",
+   "ok": true,
+   "expect": "200+token",
+   "actual": "200 token=有"
+  },
+  {
+   "group": "1 鉴权",
+   "name": "未登录读取工作点：放行（可读）",
+   "ok": true,
+   "expect": "200",
+   "actual": "200"
+  },
+  {
+   "group": "1 鉴权",
+   "name": "未登录写操作被拦",
+   "ok": true,
+   "expect": "401/403",
+   "actual": "401"
+  },
+  {
+   "group": "1 鉴权",
+   "name": "伪造 token 写操作被拦",
+   "ok": true,
+   "expect": "401/403",
+   "actual": "401"
+  },
+  {
+   "group": "1 鉴权",
+   "name": "持 M1 令牌但改头为 M4，仍按令牌认人",
+   "ok": true,
+   "expect": "被拒 或 404",
+   "actual": "400（被拒即未越权）"
+  },
+  {
+   "group": "1 鉴权",
+   "name": "错误口令登录失败（状态码 400，语义应为 401）",
+   "ok": true,
+   "expect": "400/401",
+   "actual": "400"
+  },
+  {
+   "group": "1 鉴权",
+   "name": "不存在账号登录失败",
+   "ok": true,
+   "expect": "400/401",
+   "actual": "400"
+  },
+  {
+   "group": "1 鉴权",
+   "name": "session 返回本人身份",
+   "ok": true,
+   "expect": "M1",
+   "actual": "200 who=M1"
+  },
+  {
+   "group": "2 前端",
+   "name": "首页 200",
+   "ok": true,
+   "expect": "200",
+   "actual": "200"
+  },
+  {
+   "group": "2 前端",
+   "name": "11 个页面入口齐全（含学员与评教）",
+   "ok": true,
+   "expect": "11/11",
+   "actual": "11/11"
+  },
+  {
+   "group": "2 前端",
+   "name": "未实现入口标 disabled（不留死链）",
+   "ok": true,
+   "expect": "有",
+   "actual": "有 disabled 项"
+  },
+  {
+   "group": "2 前端",
+   "name": "/static/app.js 200 且非空",
+   "ok": true,
+   "expect": "200 >1KB",
+   "actual": "200 94091B"
+  },
+  {
+   "group": "2 前端",
+   "name": "/static/style.css 200 且非空",
+   "ok": true,
+   "expect": "200 >1KB",
+   "actual": "200 14593B"
+  },
+  {
+   "group": "2 前端",
+   "name": "app.js 含学员模块代码",
+   "ok": true,
+   "expect": "含",
+   "actual": "含"
+  },
+  {
+   "group": "2 前端",
+   "name": "前端 token 走 X-WB-Token 头",
+   "ok": true,
+   "expect": "含",
+   "actual": "含"
+  },
+  {
+   "group": "3 数据",
+   "name": "工作点 24 个",
+   "ok": true,
+   "expect": "24",
+   "actual": "24"
+  },
+  {
+   "group": "3 数据",
+   "name": "工作点状态取值合法",
+   "ok": true,
+   "expect": "四种合法状态",
+   "actual": "{'已完成': 22, '进行中': 2}"
+  },
+  {
+   "group": "3 数据",
+   "name": "工作点归属都在 M1–M6 内",
+   "ok": true,
+   "expect": "M1–M6",
+   "actual": "{'M6', 'M4', 'M2', 'M5', 'M1', 'M3'}"
+  },
+  {
+   "group": "3 数据",
+   "name": "团队成员 6 人",
+   "ok": true,
+   "expect": "6",
+   "actual": "6"
+  },
+  {
+   "group": "3 数据",
+   "name": "六人姓名齐全",
+   "ok": true,
+   "expect": "六人",
+   "actual": "['傅钰', '周易', '李海峰', '王丹', '王文娇', '王爱红']"
+  },
+  {
+   "group": "3 数据",
+   "name": "/api/tasks 可读且非空",
+   "ok": true,
+   "expect": "200 非空",
+   "actual": "200 25条"
+  },
+  {
+   "group": "3 数据",
+   "name": "/api/projects 可读且非空",
+   "ok": true,
+   "expect": "200 非空",
+   "actual": "200 4条"
+  },
+  {
+   "group": "3 数据",
+   "name": "/api/logs 可读且非空",
+   "ok": true,
+   "expect": "200 非空",
+   "actual": "200 25条"
+  },
+  {
+   "group": "3 数据",
+   "name": "/api/packs 预期 5 条",
+   "ok": true,
+   "expect": "200 5条",
+   "actual": "200 5条"
+  },
+  {
+   "group": "3 数据",
+   "name": "/api/reports 预期 7 条",
+   "ok": true,
+   "expect": "200 7条",
+   "actual": "200 7条"
+  },
+  {
+   "group": "3 数据",
+   "name": "/api/import/history 预期 6 条",
+   "ok": true,
+   "expect": "200 6条",
+   "actual": "200 6条"
+  },
+  {
+   "group": "3 数据",
+   "name": "/api/students 预期 12 条",
+   "ok": true,
+   "expect": "200 12条",
+   "actual": "200 12条"
+  },
+  {
+   "group": "3 数据",
+   "name": "/api/evals 预期 0 条",
+   "ok": true,
+   "expect": "200 0条",
+   "actual": "200 0条"
+  },
+  {
+   "group": "3 数据",
+   "name": "物资台账 10 条 + stats 存在",
+   "ok": true,
+   "expect": "10+stats",
+   "actual": "200 items=10 stats=有"
+  },
+  {
+   "group": "3 数据",
+   "name": "知识默认只返当前有效（10 条）",
+   "ok": true,
+   "expect": "10",
+   "actual": "10"
+  },
+  {
+   "group": "3 数据",
+   "name": "history=1 返含历史版本（11 条）",
+   "ok": true,
+   "expect": "11",
+   "actual": "11"
+  },
+  {
+   "group": "3 数据",
+   "name": "历史版比默认多 1 条（KB02 v1）",
+   "ok": true,
+   "expect": "1",
+   "actual": "1"
+  },
+  {
+   "group": "3 数据",
+   "name": "/api/summary 200",
+   "ok": true,
+   "expect": "200",
+   "actual": "200"
+  },
+  {
+   "group": "3 数据",
+   "name": "/api/settings 200",
+   "ok": true,
+   "expect": "200",
+   "actual": "200"
+  },
+  {
+   "group": "4 检索",
+   "name": "搜「先登记」有命中（KB02 v2）",
+   "ok": true,
+   "expect": "≥1",
+   "actual": "200 1条"
+  },
+  {
+   "group": "4 检索",
+   "name": "检索不到时返空、不编造",
+   "ok": true,
+   "expect": "0条",
+   "actual": "200 0条"
+  },
+  {
+   "group": "5 学员",
+   "name": "12 名学员 V001–V012",
+   "ok": true,
+   "expect": "12",
+   "actual": "12人 ['V001', 'V002', 'V003']…"
+  },
+  {
+   "group": "5 学员",
+   "name": "学员字段含姓名/单位/角色/状态",
+   "ok": true,
+   "expect": "含 name/unit/role/status",
+   "actual": "['device', 'intent', 'is_demo', 'name', 'note', 'phone', 'role', 'status', 'student_id', 'unit', 'updated_at']"
+  },
+  {
+   "group": "5 学员",
+   "name": "学员状态四选一合法",
+   "ok": true,
+   "expect": "四选一",
+   "actual": "Counter({'在训': 12})"
+  },
+  {
+   "group": "5 学员",
+   "name": "评教库当前为空（王丹称测试数据已删）",
+   "ok": true,
+   "expect": "0",
+   "actual": "0"
+  },
+  {
+   "group": "5 学员",
+   "name": "评教汇总免登录可读（匿名通道）",
+   "ok": true,
+   "expect": "200",
+   "actual": "200"
+  },
+  {
+   "group": "5.5 文案",
+   "name": "邀请文案仍教「右上角我是选名字」（鉴权后已无此控件）",
+   "ok": true,
+   "expect": "应改为「用账号登录」",
+   "actual": "仍写着「右上角我是」"
+  },
+  {
+   "group": "5.5 文案",
+   "name": "错误提示不泄露默认口令",
+   "ok": false,
+   "expect": "不含 1469",
+   "actual": "密码不对。初始密码是 1469，改过就是你自己设的那个。"
+  },
+  {
+   "group": "6 备份",
+   "name": "GET /api/backup 不误触发备份",
+   "ok": true,
+   "expect": "非 200 成功写入",
+   "actual": "404 {'ok': False, 'error': '没有这个接口：GET backup'}"
+  },
+  {
+   "group": "7 审计",
+   "name": "审计可读",
+   "ok": true,
+   "expect": ">200",
+   "actual": "200 330条"
+  },
+  {
+   "group": "7 审计",
+   "name": "每条审计都有时间和操作人",
+   "ok": true,
+   "expect": "0",
+   "actual": "0 条缺失"
+  },
+  {
+   "group": "7 审计",
+   "name": "18:00 后有 token 担保记录",
+   "ok": true,
+   "expect": ">0",
+   "actual": "77"
+  },
+  {
+   "group": "7 审计",
+   "name": "越权探针未记到被冒名者名下",
+   "ok": true,
+   "expect": "不许出现王丹",
+   "actual": "无记录"
+  },
+  {
+   "group": "8 性能",
+   "name": "总览响应 <1s",
+   "ok": true,
+   "expect": "<1000ms",
+   "actual": "113ms"
+  },
+  {
+   "group": "8 性能",
+   "name": "检索响应 <1s",
+   "ok": true,
+   "expect": "<1000ms",
+   "actual": "114ms"
+  }
+ ]
+}

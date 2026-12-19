@@ -1,0 +1,39 @@
+{
+  "backup_id": "BAK-20261102-2006",
+  "group": "黑桃",
+  "version": "test",
+  "schema_version": "1.0",
+  "created_at": "2026-11-02T20:06:46+08:00",
+  "operator": "HT-A-01",
+  "note": "总测备份",
+  "db_file": "workbench.db",
+  "db_bytes": 245760,
+  "row_counts": {
+    "projects": 3,
+    "tasks": 26,
+    "logs": 10,
+    "resources": 9,
+    "materials": 10,
+    "material_history": 1,
+    "members": 12,
+    "knowledge": 11,
+    "import_batches": 0,
+    "report_packs": 0,
+    "reports": 0,
+    "app_meta": 8,
+    "modules": 9,
+    "files": 0,
+    "messages": 0
+  },
+  "doc_dir": "资料",
+  "doc_files": [
+    "KB01_v1_培训筹备检查.md",
+    "KB02_v1_物资借还登记.md",
+    "KB02_v2_物资借还登记.md",
+    "KB03_v1_队员信息整理.md",
+    "KB04_v1_周报事实核对.md",
+    "KB05_v1_活动资料归档.md",
+    "KB06_v1_AI任务交接规则.md"
+  ],
+  "doc_count": 7
+}
